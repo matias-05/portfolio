@@ -1,16 +1,20 @@
+import { useLanguage } from "../context/LanguageContext";
+
 export default function Botones() {
+  const { t } = useLanguage();
+
   return (
-    <div className="flex gap-3 pt-6 w-full justify-center md:justify-start">
+    <div className="flex flex-wrap items-center justify-center gap-3.5 w-full">
       <a
         href="https://www.linkedin.com/in/mat%C3%ADas-fernandez/"
         target="_blank"
         rel="noopener noreferrer"
-        className="flex-1 md:flex-none flex items-center justify-center gap-2 px-4 md:px-6 py-3 bg-cyan-600 hover:bg-cyan-500 text-white font-bold rounded-xl transition-all active:scale-95 shadow-lg shadow-cyan-900/20 text-sm md:text-base whitespace-nowrap"
+        className="inline-flex items-center justify-center gap-2.5 px-6 py-3 rounded-xl bg-white text-[#070b10] text-sm font-semibold hover:bg-slate-200 hover:shadow-[0_0_25px_rgba(255,255,255,0.2)] transition-all active:scale-[0.98] shadow-lg shadow-white/5 whitespace-nowrap"
       >
         <svg
           xmlns="http://www.w3.org/2000/svg"
-          width="20"
-          height="20"
+          width="16"
+          height="16"
           viewBox="0 0 24 24"
           fill="none"
           stroke="currentColor"
@@ -18,33 +22,35 @@ export default function Botones() {
           strokeLinecap="round"
           strokeLinejoin="round"
         >
-          <path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"></path>
-          <rect x="2" y="9" width="4" height="12"></rect>
-          <circle cx="4" cy="4" r="2"></circle>
+          <path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z" />
+          <rect x="2" y="9" width="4" height="12" />
+          <circle cx="4" cy="4" r="2" />
         </svg>
         LinkedIn
       </a>
+
       <a
-        href="/cv-matias-fernandez.pdf"
-        download="cv-matias-fernandez.pdf"
-        className="flex-1 md:flex-none flex items-center justify-center gap-2 px-4 md:px-6 py-3 bg-slate-800 hover:bg-slate-700 text-white font-bold rounded-xl border border-slate-700 transition-all active:scale-95 text-sm md:text-base whitespace-nowrap"
+        href={t.hero.cvFile}
+        download={t.hero.cvFileName}
+        className="inline-flex items-center justify-center gap-2.5 px-6 py-3 rounded-xl bg-white/[0.03] border border-white/10 text-slate-200 text-sm font-medium hover:bg-white/[0.08] hover:border-white/20 hover:text-white hover:shadow-[0_0_20px_rgba(52,211,153,0.12)] transition-all active:scale-[0.98] whitespace-nowrap"
       >
         <svg
           xmlns="http://www.w3.org/2000/svg"
-          width="20"
-          height="20"
+          width="16"
+          height="16"
           viewBox="0 0 24 24"
           fill="none"
           stroke="currentColor"
           strokeWidth="2"
           strokeLinecap="round"
           strokeLinejoin="round"
+          className="text-slate-400"
         >
-          <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v4"></path>
-          <polyline points="7 10 12 15 17 10"></polyline>
-          <line x1="12" y1="15" x2="12" y2="3"></line>
+          <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v4" />
+          <polyline points="7 10 12 15 17 10" />
+          <line x1="12" y1="15" x2="12" y2="3" />
         </svg>
-        Descargar CV
+        {t.hero.downloadCv}
       </a>
     </div>
   );

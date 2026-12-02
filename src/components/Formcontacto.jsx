@@ -1,7 +1,10 @@
 import { useState } from "react";
+import SpotlightCard from "./SpotlightCard";
+import { useLanguage } from "../context/LanguageContext";
 
 export default function Formcontacto() {
   const [status, setStatus] = useState("");
+  const { t } = useLanguage();
 
   const handleSubmit = async (e) => {
     e.preventDefault();
@@ -27,7 +30,6 @@ export default function Formcontacto() {
         e.target.reset();
       } else {
         console.error("Detalle del error del servidor:", result.error_detail);
-        alert("Error del servidor: " + result.error_detail);
         setStatus("error");
       }
     } catch (error) {
@@ -37,71 +39,104 @@ export default function Formcontacto() {
   };
 
   return (
-    <form
-      onSubmit={handleSubmit}
-      className="bg-slate-900 p-6 md:p-8 rounded-2xl md:rounded-3xl border border-slate-800 text-left space-y-6 shadow-2xl w-full"
-    >
-      <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-        <div className="space-y-2">
-          <label className="text-xs md:text-sm font-semibold text-cyan-500 uppercase tracking-wider">
-            Nombre
-          </label>
-          <input
-            type="text"
-            name="name"
-            required
-            className="w-full bg-slate-800 border border-slate-700 rounded-xl p-3 text-white placeholder-slate-500 focus:outline-none focus:border-cyan-500 transition-colors text-sm md:text-base"
-            placeholder="Tu nombre"
-          />
-        </div>
-
-        <div className="space-y-2">
-          <label className="text-xs md:text-sm font-semibold text-cyan-500 uppercase tracking-wider">
-            Email
-          </label>
-          <input
-            type="email"
-            name="email"
-            required
-            className="w-full bg-slate-800 border border-slate-700 rounded-xl p-3 text-white placeholder-slate-500 focus:outline-none focus:border-cyan-500 transition-colors text-sm md:text-base"
-            placeholder="tu@email.com"
-          />
-        </div>
-      </div>
-
-      <div className="space-y-2">
-        <label className="text-xs md:text-sm font-semibold text-cyan-500 uppercase tracking-wider">
-          Mensaje
-        </label>
-        <textarea
-          name="message"
-          rows="5"
-          required
-          className="w-full bg-slate-800 border border-slate-700 rounded-xl p-3 text-white placeholder-slate-500 focus:outline-none focus:border-cyan-500 transition-colors resize-none text-sm md:text-base"
-          placeholder="¿En qué puedo ayudarte?"
-        ></textarea>
-      </div>
-
-      <button
-        type="submit"
-        disabled={status === "enviando"}
-        className="w-full py-3 md:py-4 bg-cyan-600 hover:bg-cyan-500 text-white font-bold rounded-xl shadow-lg shadow-cyan-900/20 transition-all active:scale-[0.98] disabled:opacity-50 disabled:cursor-not-allowed text-sm md:text-base"
+    <SpotlightCard className="p-6 sm:p-8">
+      <form
+        onSubmit={handleSubmit}
+        className="relative z-10 text-left space-y-5 w-full"
       >
-        {status === "enviando" ? "Enviando..." : "Enviar Mensaje"}
-      </button>
+        <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
+          <div className="space-y-2">
+            <label
+              htmlFor="name"
+              className="block text-[11px] uppercase tracking-[1.5px] text-slate-400 font-medium"
+            >
+              {t.contact.nameLabel}
+            </label>
+            <input
+              id="name"
+              type="text"
+              name="name"
+              required
+              className="w-full bg-white/[0.03] border border-white/10 rounded-xl px-4 py-3 text-white placeholder-slate-500 text-sm focus:outline-none focus:border-emerald-400/40 focus:ring-2 focus:ring-emerald-400/10 focus:bg-white/[0.05] transition-all"
+              placeholder={t.contact.namePlaceholder}
+            />
+          </div>
 
-      <div className="text-center h-4">
-        {status === "success" && (
-          <p className="text-emerald-400 text-sm font-medium animate-fade-in">
-            ¡Mensaje enviado con éxito!
-          </p>
-        )}
-        {status === "error" && (
-          <p className="text-red-400 text-sm font-medium animate-fade-in">
-            Error al enviar. Intenta de nuevo más tarde.
-          </p>
-        )}
-      </div>
-    </form>
+          <div className="space-y-2">
+            <label
+              htmlFor="email"
+              className="block text-[11px] uppercase tracking-[1.5px] text-slate-400 font-medium"
+            >
+              {t.contact.emailLabel}
+            </label>
+            <input
+              id="email"
+              type="email"
+              name="email"
+              required
+              className="w-full bg-white/[0.03] border border-white/10 rounded-xl px-4 py-3 text-white placeholder-slate-500 text-sm focus:outline-none focus:border-emerald-400/40 focus:ring-2 focus:ring-emerald-400/10 focus:bg-white/[0.05] transition-all"
+              placeholder={t.contact.emailPlaceholder}
+            />
+          </div>
+        </div>
+
+        <div className="space-y-2">
+          <label
+            htmlFor="message"
+            className="block text-[11px] uppercase tracking-[1.5px] text-slate-400 font-medium"
+          >
+            {t.contact.messageLabel}
+          </label>
+          <textarea
+            id="message"
+            name="message"
+            rows="5"
+            required
+            className="w-full bg-white/[0.03] border border-white/10 rounded-xl px-4 py-3 text-white placeholder-slate-500 text-sm focus:outline-none focus:border-emerald-400/40 focus:ring-2 focus:ring-emerald-400/10 focus:bg-white/[0.05] transition-all resize-none"
+            placeholder={t.contact.messagePlaceholder}
+          ></textarea>
+        </div>
+
+        <button
+          type="submit"
+          disabled={status === "enviando"}
+          className="w-full py-3.5 px-6 rounded-xl bg-white text-[#070b10] hover:bg-slate-200 hover:shadow-[0_0_25px_rgba(255,255,255,0.2)] text-sm font-semibold transition-all active:scale-[0.98] disabled:opacity-50 disabled:cursor-not-allowed inline-flex items-center justify-center gap-2 cursor-pointer"
+        >
+          {status === "enviando" ? (
+            t.contact.sending
+          ) : (
+            <>
+              {t.contact.submit}
+              <svg
+                className="w-3.5 h-3.5"
+                fill="none"
+                viewBox="0 0 24 24"
+                stroke="currentColor"
+                strokeWidth={2.2}
+              >
+                <path
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                  d="M7 17L17 7M17 7H7M17 7v10"
+                />
+              </svg>
+            </>
+          )}
+        </button>
+
+        <div className="text-center min-h-[20px]">
+          {status === "success" && (
+            <p className="text-emerald-400 text-xs sm:text-sm font-medium animate-fade-up">
+              {t.contact.success}
+            </p>
+          )}
+          {status === "error" && (
+            <p className="text-rose-400 text-xs sm:text-sm font-medium animate-fade-up">
+              {t.contact.error}
+            </p>
+          )}
+        </div>
+      </form>
+    </SpotlightCard>
   );
 }
