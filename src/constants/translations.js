@@ -39,9 +39,10 @@ export const TRANSLATIONS = {
       descriptions: {
         1: "Proyecto e-commerce para la venta de mates, termos, bombillas, etc.",
         2: "Proyecto e-commerce para la venta de accesorios deportivos.",
-        3: "Proyecto e-commerce para la venta de budines.",
-        4: "Sitio Web para la gestión de rutinas, en donde se pueden crear rutinas con ejercicios y editarlas o borrarlas.",
-        5: "Sitio Web para la gestión de tareas, que permite crearlas, asignarlas a personas, marcarlas como completadas o borrarlas.",
+        3: "Rediseño moderno del sitio web de una liga de fútbol de Paraná. Consumo y procesamiento de datos de la página original para renderizarlos en una interfaz rápida, optimizada y 100% responsive.", // NUEVO (Altos Web)
+        4: "Proyecto e-commerce para la venta de budines.",
+        5: "Sitio Web para la gestión de rutinas, en donde se pueden crear rutinas con ejercicios y editarlas o borrarlas.",
+        6: "Sitio Web para la gestión de tareas, que permite crearlas, asignarlas a personas, marcarlas como completadas o borrarlas.",
       },
     },
     contact: {
@@ -103,9 +104,10 @@ export const TRANSLATIONS = {
       descriptions: {
         1: "E-commerce web app for selling mates, thermoses, bombillas, and accessories.",
         2: "E-commerce web app for selling sports accessories.",
-        3: "E-commerce web app for selling homemade pound cakes.",
-        4: "Web application for managing workout routines, allowing users to create, edit, and delete exercise plans.",
-        5: "Task management web app to create tasks, assign them to people, mark them as completed, or delete them.",
+        3: "Modern redesign of an amateur soccer league website from Paraná. Consuming and parsing data from the original site to render it in a high-performance, fully optimized, and responsive frontend.", // NUEVO (Altos Web)
+        4: "E-commerce web app for selling homemade pound cakes.",
+        5: "Web application for managing workout routines, allowing users to create, edit, and delete exercise plans.",
+        6: "Task management web app to create tasks, assign them to people, mark them as completed, or delete them.",
       },
     },
     contact: {
